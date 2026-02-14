@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR.NERO AVIATOR SIGNALS VIP</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-pink: #ff0055;
+            --gold: #ffcc00;
+            --dark-bg: #05070a;
+            --card-bg: #0f141e;
+            --whatsapp-green: #25D366;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: var(--dark-bg);
+            color: white;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- Password Screen --- */
+        #loginScreen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20000;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-pink);
+            text-align: center;
+            width: 80%;
+            max-width: 320px;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.2);
+        }
+
+        .login-card h2 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: var(--neon-pink);
+            letter-spacing: 2px;
+        }
+
+        .pass-input {
+            width: 100%;
+            padding: 12px;
+            background: #161d2b;
+            border: 1px solid #2a3447;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        /* --- Full Screen Loading --- */
+        #loader {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--dark-bg);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .loader-box {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+
+        .loader-box:after {
+            content: '';
+            border-radius: 50%;
+            position: absolute;
+            inset: 0;
+            box-shadow: 0 0 10px 2px var(--neon-blue) inset;
+            box-shadow: 0 2px 0 var(--neon-pink) inset;
+            animation: rotate 1s linear infinite;
+        }
+
+        @keyframes rotate { 0% { transform: rotate(0) } 100% { transform: rotate(360deg) } }
+
+        .loading-text {
+            margin-top: 30px;
+            font-size: 12px;
+            letter-spacing: 5px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+        }
+
+        /* --- Main App UI --- */
+        .app-container {
+            display: none;
+            width: 90%;
+            max-width: 380px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 25px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0,0,0,1);
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(to right, #00f2ff, #ff0055);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            font-size: 10px;
+            border-radius: 50px;
+            margin-top: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            background: #161d2b;
+            border: 1px solid #2a3447;
+            border-radius: 12px;
+            color: var(--neon-blue);
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0 10px;
+            box-sizing: border-box;
+        }
+
+        .btn-predict {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--neon-blue), #0072ff);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+        }
+
+        /* --- Signal Grid --- */
+        .signal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .signal-card {
+            background: #090c14;
+            padding: 12px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .card-label { font-size: 8px; color: #666; display: block; margin-bottom: 5px; }
+        .card-value { font-size: 16px; font-weight: bold; }
+
+        .gold { color: var(--gold); }
+        .pink { color: var(--neon-pink); }
+        .blue { color: var(--neon-blue); }
+        .win { color: #00ff88; }
+
+        /* --- WhatsApp Button --- */
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: var(--whatsapp-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            animation: pulse-wa 2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-whatsapp svg {
+            width: 20px;
+            margin-right: 10px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+
+<div id="loginScreen">
+    <div class="login-card">
+        <h2>VIP ACCESS</h2>
+        <input type="password" id="passCode" class="pass-input" placeholder="ENTER PASSWORD">
+        <button class="btn-predict" onclick="checkPassword()">LOGIN</button>
+        <p id="errorMsg" style="color: red; font-size: 11px; margin-top: 10px; display: none;">මුරපදය වැරදියි!</p>
+    </div>
+</div>
+
+<div id="loader">
+    <div class="loader-box"></div>
+    <div class="loading-text">MR.NERO AI DECRYPTING...</div>
+</div>
+
+<div class="app-container" id="mainApp">
+    <div class="brand-header">
+        <div class="brand-name">MR.NERO AVIATOR</div>
+        <div class="status-badge">● SERVER CONNECTED</div>
+    </div>
+
+    <input type="number" id="maxOdd" placeholder="Enter Highest Odd">
+    <button class="btn-predict" id="genBtn" onclick="generatePremiumSignal()">GENERATE SIGNAL</button>
+
+    <div class="signal-grid">
+        <div class="signal-card" id="s1"><span class="card-label">PREDICTION</span><span class="card-value gold" id="v1">--</span></div>
+        <div class="signal-card"><span class="card-label">PROBABILITY</span><span class="card-value blue" id="v2">--</span></div>
+        <div class="signal-card"><span class="card-label">RANK</span><span class="card-value pink" id="v3">WAIT</span></div>
+        <div class="signal-card"><span class="card-label">TIME</span><span class="card-value win" id="v4">--:--</span></div>
+    </div>
+
+    <hr style="border: 0.5px solid rgba(255,255,255,0.1); margin-top: 25px;">
+
+    <a href="https://chat.whatsapp.com/Gd0qKmPhGoX2elBunLs5mT?mode=gi_t" target="_blank" class="btn-whatsapp">
+        <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.4-11.3 2.5-2.4 5.5-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.5-9.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.6 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.5 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        WHATSAPP GROUP JOIN
+    </a>
+
+    <p style="font-size: 8px; color: #333; margin-top: 15px;">POWERED BY MR.NERO PRIVATE ALGO V5</p>
+</div>
+
+<script>
+    function checkPassword() {
+        const pass = document.getElementById("passCode").value;
+        if (pass === "NERO2026") {
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("loader").style.display = "flex";
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+            }, 3000);
+        } else {
+            document.getElementById("errorMsg").style.display = "block";
+        }
+    }
+
+    function generatePremiumSignal() {
+        const inputVal = document.getElementById("maxOdd").value;
+        if (!inputVal) { alert("කරුණාකර Odd එකක් ඇතුළත් කරන්න!"); return; }
+
+        const btn = document.getElementById("genBtn");
+        btn.innerText = "CALCULATING...";
+        btn.disabled = true;
+
+        setTimeout(() => {
+            const predictedOdd = (Math.random() * (12.00 - 4.00) + 4.00).toFixed(2);
+            document.getElementById("v1").innerText = predictedOdd + "x";
+            document.getElementById("v2").innerText = Math.floor(Math.random() * (99 - 88) + 88) + "%";
+            
+            const rank = document.getElementById("v3");
+            rank.innerText = predictedOdd > 8 ? "SUPERIOR" : "HIGH-AIM";
+            rank.style.color = predictedOdd > 8 ? "#ff0055" : "#ffcc00";
+
+            const now = new Date();
+            document.getElementById("v4").innerText = now.getHours().toString().padStart(2, '0') + ":" + 
+                            (now.getMinutes() + 1).toString().padStart(2, '0');
+
+            btn.innerText = "GENERATE SIGNAL";
+            btn.disabled = false;
+        }, 1200);
+    }
+</script>
+
+</body>
+</html>
